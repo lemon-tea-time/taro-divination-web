@@ -1,0 +1,66 @@
+﻿const majorArcana = [
+  { id: 0,  name: '愚人',   nameEn: 'The Fool',      element: '风',  astrology: '天王星', meaning: '新的开始、冒险、纯真', positive: true },
+  { id: 1,  name: '魔术师', nameEn: 'The Magician',  element: '风',  astrology: '水星', meaning: '创造力、技能、自信', positive: true },
+  { id: 2,  name: '女祭司', nameEn: 'The High Priestess', element: '水', astrology: '月亮', meaning: '直觉、潜意识、神秘', positive: true },
+  { id: 3,  name: '女皇',   nameEn: 'The Empress',   element: '土',  astrology: '金星', meaning: '丰饶、滋养、自然', positive: true },
+  { id: 4,  name: '皇帝',   nameEn: 'The Emperor',   element: '火',  astrology: '白羊座', meaning: '权威、稳定、保护', positive: true },
+  { id: 5,  name: '教皇',   nameEn: 'The Hierophant', element: '土', astrology: '金牛座', meaning: '传统、智慧、教导', positive: true },
+  { id: 6,  name: '恋人',   nameEn: 'The Lovers',    element: '风',  astrology: '双子座', meaning: '选择、爱情、和谐', positive: true },
+  { id: 7,  name: '战车',   nameEn: 'The Chariot',   element: '水',  astrology: '巨蟹座', meaning: '胜利、意志、决心', positive: true },
+  { id: 8,  name: '力量',   nameEn: 'Strength',      element: '火',  astrology: '狮子座', meaning: '勇气、内在力量、耐心', positive: true },
+  { id: 9,  name: '隐士',   nameEn: 'The Hermit',    element: '土',  astrology: '处女座', meaning: '内省、智慧、独处', positive: true },
+  { id: 10, name: '命运之轮', nameEn: 'Wheel of Fortune', element: '火', astrology: '木星', meaning: '转变、循环、机遇', positive: true },
+  { id: 11, name: '正义',   nameEn: 'Justice',       element: '风',  astrology: '天秤座', meaning: '公平、真理、因果', positive: true },
+  { id: 12, name: '倒吊人', nameEn: 'The Hanged Man', element: '水', astrology: '海王星', meaning: '牺牲、换位思考、放下', positive: false },
+  { id: 13, name: '死神',   nameEn: 'Death',         element: '水',  astrology: '天蝎座', meaning: '终结、新生、蜕变', positive: false },
+  { id: 14, name: '节制',   nameEn: 'Temperance',    element: '火',  astrology: '射手座', meaning: '平衡、调和、适度', positive: true },
+  { id: 15, name: '恶魔',   nameEn: 'The Devil',     element: '土',  astrology: '摩羯座', meaning: '束缚、执念、物质', positive: false },
+  { id: 16, name: '高塔',   nameEn: 'The Tower',     element: '火',  astrology: '火星', meaning: '剧变、觉醒、崩塌', positive: false },
+  { id: 17, name: '星星',   nameEn: 'The Star',      element: '风',  astrology: '水瓶座', meaning: '希望、灵感、平静', positive: true },
+  { id: 18, name: '月亮',   nameEn: 'The Moon',      element: '水',  astrology: '双鱼座', meaning: '恐惧、幻觉、潜意识', positive: false },
+  { id: 19, name: '太阳',   nameEn: 'The Sun',       element: '火',  astrology: '太阳', meaning: '喜悦、成功、活力', positive: true },
+  { id: 20, name: '审判',   nameEn: 'Judgement',     element: '火',  astrology: '冥王星', meaning: '重生、觉醒、召唤', positive: true },
+  { id: 21, name: '世界',   nameEn: 'The World',     element: '土',  astrology: '土星', meaning: '完成、圆满、成就', positive: true },
+];
+const minorArcana = [
+  { id: 100, name: '权杖王牌', meaning: '新的开始、创造力、灵感', element: '火', positive: true },
+  { id: 101, name: '权杖二',   meaning: '规划、未来、视野',       element: '火', positive: true },
+  { id: 102, name: '权杖三',   meaning: '探索、远见、扩张',       element: '火', positive: true },
+  { id: 103, name: '权杖四',   meaning: '庆祝、和谐、家园',       element: '火', positive: true },
+  { id: 104, name: '权杖五',   meaning: '竞争、冲突、挑战',       element: '火', positive: false },
+  { id: 105, name: '权杖七',   meaning: '坚持、防御、勇气',       element: '火', positive: true },
+  { id: 106, name: '权杖十',   meaning: '负担、压力、过度付出',   element: '火', positive: false },
+  { id: 107, name: '权杖骑士', meaning: '热情、冒险、冲动',       element: '火', positive: true },
+  { id: 200, name: '圣杯王牌', meaning: '新感情、直觉、爱',       element: '水', positive: true },
+  { id: 201, name: '圣杯二',   meaning: '连接、共鸣、友谊',       element: '水', positive: true },
+  { id: 202, name: '圣杯三',   meaning: '欢聚、庆祝、友谊',       element: '水', positive: true },
+  { id: 203, name: '圣杯四',   meaning: '倦怠、内省、不满足',     element: '水', positive: false },
+  { id: 204, name: '圣杯六',   meaning: '怀旧、回忆、馈赠',       element: '水', positive: true },
+  { id: 205, name: '圣杯八',   meaning: '放下、前行、寻找',       element: '水', positive: false },
+  { id: 206, name: '圣杯十',   meaning: '幸福、圆满、家庭',       element: '水', positive: true },
+  { id: 207, name: '圣杯骑士', meaning: '浪漫、追求、理想',       element: '水', positive: true },
+  { id: 300, name: '宝剑王牌', meaning: '真相、突破、清晰',       element: '风', positive: true },
+  { id: 301, name: '宝剑二',   meaning: '抉择、回避、僵局',       element: '风', positive: false },
+  { id: 302, name: '宝剑三',   meaning: '伤痛、心碎、疗愈',       element: '风', positive: false },
+  { id: 303, name: '宝剑四',   meaning: '休息、静养、沉思',       element: '风', positive: true },
+  { id: 304, name: '宝剑六',   meaning: '过渡、疗愈、前行',       element: '风', positive: true },
+  { id: 305, name: '宝剑八',   meaning: '束缚、困境、自我限制',   element: '风', positive: false },
+  { id: 306, name: '宝剑九',   meaning: '焦虑、噩梦、担忧',       element: '风', positive: false },
+  { id: 307, name: '宝剑骑士', meaning: '急切、直言、行动',       element: '风', positive: true },
+  { id: 400, name: '星币王牌', meaning: '新财富、机遇、开始',     element: '土', positive: true },
+  { id: 401, name: '星币二',   meaning: '平衡、适应、变化',       element: '土', positive: true },
+  { id: 402, name: '星币三',   meaning: '合作、技艺、团队',       element: '土', positive: true },
+  { id: 403, name: '星币四',   meaning: '守财、固执、囤积',       element: '土', positive: false },
+  { id: 404, name: '星币五',   meaning: '匮乏、困境、孤独',       element: '土', positive: false },
+  { id: 405, name: '星币六',   meaning: '慷慨、帮助、均衡',       element: '土', positive: true },
+  { id: 406, name: '星币七',   meaning: '耐心、等待、评估',       element: '土', positive: true },
+  { id: 407, name: '星币九',   meaning: '富足、自律、优雅',       element: '土', positive: true },
+];
+export const allCards = [...majorArcana, ...minorArcana];
+export function getRandomCards(count = 3) {
+  const shuffled = [...allCards].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+}
+export function randomOrientation() {
+  return Math.random() > 0.25 ? '正位' : '逆位';
+}

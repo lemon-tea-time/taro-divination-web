@@ -1,0 +1,14 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { width: 100%; min-height: 100vh; overflow-x: hidden; }
+body {
+  font-family: 'Georgia', 'Noto Serif SC', serif;
+  background: #0a0a12;
+  color: #e8dcca;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a12; }
+::-webkit-scrollbar-thumb { background: #3a2a4a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5a4a6a; }
+::selection { background: rgba(180,140,100,0.3); color: #f0e0c0; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }

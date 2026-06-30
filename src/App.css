@@ -1,0 +1,42 @@
+.app-container{position:relative;min-height:100vh;width:100%;z-index:1}
+.page-content{position:relative;z-index:2;padding:60px 20px 100px;min-height:80vh}
+.nav-dots{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:32px;z-index:100;background:rgba(10,10,18,0.7);backdrop-filter:blur(12px);padding:10px 28px;border-radius:30px;border:1px solid rgba(180,160,140,0.1)}
+.nav-dot-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;border:1px solid rgba(180,160,140,0.2);color:#5a4a3a;transition:all 0.4s ease}
+.nav-dot.past{color:#d4af37;border-color:rgba(212,175,55,0.4);background:rgba(212,175,55,0.08);font-size:10px}
+.nav-dot.active{color:#e8dcca;border-color:#d4af37;background:rgba(212,175,55,0.12);box-shadow:0 0 12px rgba(212,175,55,0.2)}
+.nav-label{font-size:9px;letter-spacing:1px;color:#3a2a2a;transition:color 0.3s ease}
+.nav-label.active{color:#b8a080}
+.footer-sig{position:relative;z-index:2;text-align:center;padding:20px 0 30px;font-size:11px;color:#3a2a3a;letter-spacing:2px;display:flex;justify-content:center;gap:12px;align-items:center}
+.shuffle-spinner{display:inline-block;width:50px;height:50px;border-radius:50%;border:2px solid rgba(212,175,55,0.2);border-top-color:#d4af37;animation:shuffleSpin 0.7s linear infinite}
+@keyframes shuffleSpin{to{transform:rotate(360deg)}}
+.shuffle-progress-bar{width:220px;height:2px;background:rgba(180,160,140,0.08);border-radius:2px;margin:16px auto;overflow:hidden}
+.shuffle-progress-fill{height:100%;background:linear-gradient(90deg,#6a4a8a,#d4af37);border-radius:2px;transition:width 0.3s ease}
+.card-field{position:relative;width:100%;height:440px;border-radius:16px;background:radial-gradient(ellipse at center,rgba(80,40,120,0.05),transparent);border:1px solid rgba(180,160,140,0.06);overflow:hidden}
+.card-back-mini{position:absolute;width:60px;height:88px;border-radius:6px;background:linear-gradient(145deg,#1a1030,#2a1a40);border:1px solid rgba(180,160,140,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.4s cubic-bezier(0.4,0.2,0.2,1);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.card-back-mini:hover{border-color:rgba(212,175,55,0.4);transform:translate(-50%,-55%) rotate(0deg)!important;box-shadow:0 4px 20px rgba(0,0,0,0.5),0 0 12px rgba(212,175,55,0.1)}
+.card-back-mini.selected{border-color:#d4af37;box-shadow:0 0 20px rgba(212,175,55,0.2)}
+.card-back-mini span{font-size:10px;color:rgba(180,160,140,0.3);letter-spacing:1px}
+.card-back-mini.selected span{color:#d4af37}
+.tarot-card-small{width:130px;height:195px;display:inline-block}
+.tarot-card-inner{position:relative;width:100%;height:100%;transition:transform 0.8s cubic-bezier(0.4,0.2,0.2,1);transform-style:preserve-3d}
+.tarot-card-inner.flipped{transform:rotateY(180deg)}
+.card-back-small,.card-face-small{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden}
+.card-back-small{background:linear-gradient(145deg,#1a1030,#2a1a40);border:1px solid rgba(180,160,140,0.15);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden}
+.card-back-border{position:absolute;inset:4px;border-radius:5px;border:1px solid rgba(212,175,55,0.1)}
+.card-back-circle{width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,0.18);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(212,175,55,0.04),transparent)}
+.card-face-small{transform:rotateY(180deg);background:linear-gradient(160deg,#1a1520,#252030,#1a1520);border:1px solid;padding:8px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.card-face-glow{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:80px;height:50px;border-radius:50%}
+.card-symbol{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid}
+.revealed-card-container{position:absolute;transition:all 0.6s ease;display:flex;flex-direction:column;align-items:center}
+@media(max-width:600px){
+  .page-content{padding:80px 12px 60px}
+  .nav-dots{gap:16px;padding:8px 16px;top:12px}
+  .nav-dot{width:22px;height:22px;font-size:9px}
+  .card-field{height:360px}
+  .card-back-mini{width:48px;height:70px}
+  .tarot-card-small{width:100px;height:150px}
+  .revealed-card-container{left:5%!important}
+  .revealed-card-container:nth-child(2){left:38%!important}
+  .revealed-card-container:nth-child(3){left:70%!important}
+}
